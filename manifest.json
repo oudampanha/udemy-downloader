@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Panha Udemy Downloader",
+  "version": "1.0",
+  "description": "Download videos directly from Udemy courses.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "downloads"
+  ],
+  "host_permissions": [
+    "*://*.udemy.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Download Udemy Video"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.udemy.com/*"],
+      "js": ["content.js"]
+    }
+  ]
+}
